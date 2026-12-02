@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peça cervejas, combos e gelo da distribuidora ArtBeer.">
+  <title>ArtBeer | Distribuidora & Delivery</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topo"><div class="limite barra">
+    <a class="logo" href="/" aria-label="ArtBeer, início">Art<span>Beer</span><small>DISTRIBUIDORA & DELIVERY</small></a>
+    <button class="sacola" id="abrir" type="button">Minha sacola <span id="contagem">0</span></button>
+  </div></header>
+  <main class="limite">
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="chamada">ARTBEER DELIVERY</p>
+        <h1>Bebida gelada.<br><em>Resenha garantida.</em></h1>
+        <p>Cervejas, combos e gelo para o próximo encontro.</p>
+        <a class="principal" href="#catalogo">Ver bebidas</a>
+      </div>
+    </section>
+    <section id="catalogo" aria-labelledby="titulo">
+      <div class="catalogo-topo"><h2 id="titulo">Escolha suas bebidas</h2>
+        <label class="busca"><span class="sr">Buscar no catálogo</span><input type="search" id="busca" placeholder="Buscar no catálogo"></label>
+      </div>
+      <div id="categorias" class="categorias" aria-label="Categorias"></div>
+      <p id="status" role="status"></p>
+      <div class="grade" id="grade"></div>
+    </section>
+  </main>
+  <footer><div class="limite rodape"><strong>ArtBeer</strong><span>Venda de bebidas alcoólicas somente para maiores de 18 anos.</span></div></footer>
+  <dialog id="sacola" aria-labelledby="titulo-sacola">
+    <div class="dialogo-topo"><h2 id="titulo-sacola">Minha sacola</h2><button class="fechar" type="button" id="fechar" aria-label="Fechar sacola">×</button></div>
+    <div id="itens"></div>
+    <div id="resumo"></div>
+    <form id="pedido" hidden>
+      <h3>Dados da entrega</h3>
+      <label>Nome <input name="nome" autocomplete="name" required minlength="2" maxlength="100"></label>
+      <label>Telefone <input name="telefone" type="tel" autocomplete="tel" required minlength="8" maxlength="24"></label>
+      <label>Endereço completo <input name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e cidade" required minlength="8" maxlength="350"></label>
+      <label>Pagamento na entrega <select name="pagamento" required><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label>
+      <label class="idade"><input type="checkbox" name="maior" required> Tenho 18 anos ou mais.</label>
+      <button class="principal enviar" type="submit">Confirmar pedido</button>
+    </form>
+    <p id="mensagem" role="status"></p>
+  </dialog>
+  <p id="aviso" class="sr" aria-live="polite"></p>
+</body>
+</html>

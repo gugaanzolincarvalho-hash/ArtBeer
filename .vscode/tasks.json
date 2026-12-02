@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ArtBeer: compilar",
+      "type": "shell",
+      "command": "sh ./compilar.sh",
+      "windows": { "command": ".\\compilar.bat" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ArtBeer: iniciar",
+      "type": "shell",
+      "command": "sh ./iniciar.sh",
+      "windows": { "command": ".\\iniciar.bat" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "ArtBeer: compilar",
+      "problemMatcher": []
+    }
+  ]
+}
